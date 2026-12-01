@@ -341,35 +341,47 @@
             .navbar { padding: 0 4%; }
         }
 
-        @media (max-width: 768px) {
-            .navbar { flex-direction: column; height: auto; padding: 7px 6px; gap: 6px; }
+       @media (max-width: 768px) {
+            /* 1. Thanh menu thu gọn đệm để cả 4 nút nằm thẳng trên 1 hàng */
+            .navbar { flex-direction: column; height: auto; padding: 6px 4px; gap: 5px; }
             .nav-logo-box { padding: 3px 12px; }
-            .nav-logo-box img { height: 24px; }
-            .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; gap: 4px; }
-            .nav-links a, .dropbtn { font-size: 11px; padding: 6px 9px; height: auto; background: rgba(255,255,255,0.12); border-radius: 4px; }
-            .nav-links a i, .dropbtn i { font-size: 13px !important; margin-right: 5px; }
-            .dropdown-content { min-width: 170px; max-width: 90vw; }
+            .nav-logo-box img { height: 22px; }
+            .nav-links { width: 100%; justify-content: center; flex-wrap: nowrap; gap: 3px; }
+            .nav-links a, .dropbtn {
+                font-size: 10.5px;
+                padding: 5px 6px;
+                height: auto;
+                background: rgba(255,255,255,0.14);
+                border-radius: 4px;
+                white-space: nowrap;
+            }
+            .nav-links a i, .dropbtn i { font-size: 12px !important; margin-right: 4px; }
+            .nav-links > li:first-child a i { margin-right: 0; }
+
+            .dropdown-content { min-width: 175px; max-width: 90vw; }
             .submenu-content {
                 position: static !important; display: none; width: 100% !important;
                 box-shadow: none !important; background-color: #f9f9f9 !important;
-                padding-left: 18px !important; border-left: 3px solid #1a4694 !important;
+                padding-left: 16px !important; border-left: 3px solid #1a4694 !important;
             }
             .submenu.active .submenu-content { display: block !important; }
             .submenu.active .fa-chevron-right { transform: rotate(90deg); transition: 0.3s; }
 
-            .top-slogan-bar { padding: 10px 10px 9px; }
+            /* 2. Dải tiêu đề & slogan gọn gàng sát mép trên ảnh */
+            .top-slogan-bar { padding: 8px 10px 7px; }
             .hero-badge {
-                font-size: 15.5px;
-                padding: 4px 12px;
-                border-radius: 12px;
+                font-size: 13.5px;
+                padding: 3px 10px;
+                border-radius: 10px;
             }
-            .slogan-title { font-size: 15.5px; }
-            .slogan-desc { font-size: 12.2px; }
+            .slogan-title { font-size: 14.5px; }
+            .slogan-desc { font-size: 12px; line-height: 1.35; }
 
+            /* 3. Khung ảnh banner ôm sát, bỏ hoàn toàn 2 mảng nền xanh trống trên/dưới */
             .banner-wrap {
-                flex: 1;
-                padding: 14px 10px 14px;
-                justify-content: center;
+                flex: 0 0 auto;
+                padding: 10px 10px 8px;
+                justify-content: flex-start;
             }
             .banner-stage {
                 width: 100%;
@@ -378,11 +390,46 @@
             .banner-slide img {
                 width: 100%;
                 height: auto;
-                max-height: 62vh;
+                max-height: 55vh;
             }
-            .slider-bar { margin-top: 10px; }
+            .slider-bar { margin-top: 8px; }
 
-            .pillars-section { display: none !important; }
+            /* 4. Bật lại 3 thanh cam kết dạng 1 dòng siêu gọn, căn giữa phần trống phía dưới */
+            .pillars-section {
+                display: flex;
+                flex: 1;
+                align-items: center;
+                padding: 10px 12px;
+                background: #eef3f9;
+                border-top: 1px solid #cbd5e1;
+            }
+            .pillars-grid {
+                grid-template-columns: 1fr;
+                gap: 8px;
+            }
+            .pillar-box {
+                padding: 10px 14px;
+                align-items: center;
+                gap: 10px;
+            }
+            .pillar-box i {
+                font-size: 18px;
+                margin-top: 0;
+            }
+            .pillar-box h3 {
+                margin: 0;
+                font-size: 13px;
+                letter-spacing: 0.2px;
+            }
+            .pillar-box p {
+                display: none;
+            }
+        }
+
+        /* Dự phòng cho màn hình điện thoại rất nhỏ (dưới 360px) */
+        @media (max-width: 360px) {
+            .nav-links a, .dropbtn { font-size: 9.5px; padding: 5px 5px; }
+            .nav-links a i, .dropbtn i { font-size: 11px !important; margin-right: 3px; }
         }
 
         /* 6. FOOTER & MODALS (Giữ nguyên) */
