@@ -80,16 +80,17 @@
 
         /* Khối Hero Banner & Slider Slogan */
         .hero-section {
-            position: relative;
-            width: 100%;
-            min-height: 410px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            background: linear-gradient(135deg, #0b2250 0%, #1a4694 52%, #0e3a78 100%);
-            color: #ffffff;
-            padding: 36px 20px 52px;
+          position: relative;
+          width: 100%;
+          flex: 1;
+          min-height: 410px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          overflow: hidden;
+          background: linear-gradient(135deg, #0b2250 0%, #1a4694 52%, #0e3a78 100%);
+          color: #ffffff;
+          padding: 36px 20px 64px;
         }
 
         /* Lưới kỹ thuật mờ phía sau (hiện đẹp ngay cả khi chưa gắn ảnh thật) */
@@ -310,7 +311,7 @@
 
         /* Thanh 3 khẩu hiệu cam kết vận hành */
         .pillars-grid {
-            margin-top: 18px;
+            margin-top: 0;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 14px;
@@ -535,14 +536,6 @@
                 </p>
             </div>
 
-            <div class="hero-actions">
-                <a href="mophong/" class="btn-hero btn-hero-primary">
-                    <i class="fa-solid fa-bolt"></i> VÀO MÔ PHỎNG VẬN HÀNH TBA
-                </a>
-                <a href="hoctheobode/" class="btn-hero btn-hero-secondary">
-                    <i class="fa-solid fa-graduation-cap"></i> HỌC &amp; ÔN THI TRẮC NGHIỆM A0
-                </a>
-            </div>
 
             <div class="slider-controls" id="slider-dots"></div>
         </div>
@@ -550,48 +543,7 @@
 
     <!-- LỐI TẮT TRUY CẬP NHANH & 3 KIM CHỈ NAM CA TRỰC -->
     <div class="portal-container">
-        <div class="quick-grid">
-            <a href="mophong/" class="quick-card accent-gold">
-                <div class="qc-head">
-                    <div class="qc-icon" style="background: #fef3c7; color: #b45309;">
-                        <i class="fa-solid fa-bolt"></i>
-                    </div>
-                    <div class="qc-title">Mô phỏng Trạm biến áp</div>
-                </div>
-                <p class="qc-desc">Sơ đồ SCADA đa trạm, luyện tập phiếu thao tác, diễn tập xử lý sự cố và khai thác rơ-le theo TT 06/2025/TT-BCT.</p>
-            </a>
-
-            <a href="A0choMaytinh/" class="quick-card">
-                <div class="qc-head">
-                    <div class="qc-icon" style="background: #dbeafe; color: #1d4ed8;">
-                        <i class="fa-solid fa-laptop-file"></i>
-                    </div>
-                    <div class="qc-title">Sát hạch Trắc nghiệm A0</div>
-                </div>
-                <p class="qc-desc">Thi thử trắc nghiệm, học ghi nhớ theo bộ đề điều độ và ôn luyện vấn đáp trực tiếp trên máy tính &amp; điện thoại.</p>
-            </a>
-
-            <a href="data/bvrl.html" class="quick-card accent-teal">
-                <div class="qc-head">
-                    <div class="qc-icon" style="background: #ccfbf1; color: #0f766e;">
-                        <i class="fa-solid fa-microchip"></i>
-                    </div>
-                    <div class="qc-title">Bảo vệ Rơ-le &amp; Tài liệu</div>
-                </div>
-                <p class="qc-desc">Tra cứu nguyên lý bảo vệ rơ-le, phương thức bảo vệ thiết bị, mẫu phiếu thao tác và phiếu chỉnh định.</p>
-            </a>
-
-            <a href="javascript:void(0)" onclick="openPassModal()" class="quick-card accent-red">
-                <div class="qc-head">
-                    <div class="qc-icon" style="background: #fee2e2; color: #b91c1c;">
-                        <i class="fa-solid fa-comments"></i>
-                    </div>
-                    <div class="qc-title">Ôn tập Vấn đáp</div>
-                </div>
-                <p class="qc-desc">Ngân hàng câu hỏi tình huống vận hành thực tế, quy trình điều độ, thao tác và xử lý sự cố trạm 500/220kV.</p>
-            </a>
-        </div>
-
+        
         <div class="pillars-grid">
             <div class="pillar-box">
                 <i class="fa-solid fa-shield-halved"></i>
