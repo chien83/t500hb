@@ -111,22 +111,24 @@
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            justify-content: center;
+            gap: 8px;
             background: #eff6ff;
             border: 1px solid #bfdbfe;
             color: #1a4694;
-            padding: 2px 12px;
+            padding: 4px 18px;
             border-radius: 999px;
-            font-size: 11px;
-            font-weight: 800;
-            letter-spacing: 0.5px;
+            font-size: clamp(16px, 1.9vw, 22px);
+            font-weight: 900;
+            line-height: 1.25;
+            letter-spacing: 0.4px;
             text-transform: uppercase;
         }
         .hero-badge i { color: #f59e0b; }
 
         .slogan-box { transition: opacity 0.3s ease; }
         .slogan-title {
-            margin: 2px 0 0;
+            margin: 3px 0 0;
             font-size: clamp(16px, 1.9vw, 22px);
             font-weight: 900;
             line-height: 1.25;
@@ -144,12 +146,11 @@
             font-weight: 500;
         }
 
-        /* 4B. KHUNG TRƯNG BÀY BANNER NỀN XANH CÔNG NGHỆ (XÓA KHOẢNG TRẮNG TRỐNG) */
+        /* 4B. KHUNG TRƯNG BÀY BANNER NỀN XANH CÔNG NGHỆ (ÔM SÁT NÚT < >) */
         .banner-wrap {
-            flex: 1;
             width: 100%;
             position: relative;
-            padding: 14px 20px 12px;
+            padding: 10px 20px 6px;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -158,6 +159,7 @@
                 radial-gradient(circle at 50% 45%, rgba(56, 189, 248, 0.22) 0%, rgba(15, 39, 92, 0) 62%),
                 linear-gradient(135deg, #091d42 0%, #143a7d 52%, #0c2659 100%);
             overflow: hidden;
+            flex-shrink: 0;
         }
         /* Họa tiết lưới kỹ thuật mờ phía sau banner */
         .banner-wrap::before {
@@ -177,12 +179,19 @@
             display: grid;
             place-items: center;
             width: fit-content;
-            max-width: min(1240px, 100%);
+            max-width: min(1260px, 100%);
             border-radius: 12px;
             overflow: hidden;
             background: #0b2250;
-            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.42);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
             border: 1.5px solid rgba(255, 255, 255, 0.22);
+            cursor: grab;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: pan-y;
+        }
+        .banner-stage.is-dragging {
+            cursor: grabbing;
         }
 
         .banner-slide {
@@ -204,8 +213,11 @@
             width: auto;
             height: auto;
             max-width: 100%;
-            max-height: calc(100vh - 275px);
+            max-height: calc(100vh - 270px);
             object-fit: contain;
+            user-select: none;
+            -webkit-user-drag: none;
+            pointer-events: none;
         }
 
         .banner-fallback {
@@ -224,24 +236,24 @@
         .banner-fallback h2 { margin: 0; font-size: 22px; text-transform: uppercase; }
         .banner-fallback p { margin: 0; font-size: 14px; color: #cbd5e1; }
 
-        /* Thanh điều khiển < • • • • > nằm gọn DƯỚI ảnh (không đè lên chữ poster) */
+        /* Thanh điều khiển < • • • • > ôm sát ảnh & mép dưới */
         .slider-bar {
             position: relative;
             z-index: 2;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 14px;
-            margin-top: 10px;
+            gap: 12px;
+            margin-top: 6px;
         }
         .banner-nav-btn {
-            width: 32px;
-            height: 32px;
+            width: 28px;
+            height: 28px;
             border-radius: 50%;
             border: 1px solid rgba(255, 255, 255, 0.35);
             background: rgba(255, 255, 255, 0.12);
             color: #ffffff;
-            font-size: 13px;
+            font-size: 12px;
             cursor: pointer;
             display: flex;
             align-items: center;
@@ -262,8 +274,8 @@
             gap: 8px;
         }
         .slider-dot {
-            width: 10px;
-            height: 10px;
+            width: 9px;
+            height: 9px;
             border-radius: 99px;
             border: none;
             background: rgba(255, 255, 255, 0.38);
@@ -272,19 +284,22 @@
             transition: width 0.25s, background-color 0.25s;
         }
         .slider-dot.active {
-            width: 28px;
+            width: 26px;
             background: #fde047;
         }
 
         /* 4C. KHỐI 3 Ô CAM KẾT NẰM TRỌN TRONG KHUNG NỀN SÁNG PHÍA DƯỚI */
         .pillars-section {
+            flex: 1;
             width: 100%;
             background: #eef3f9;
-            padding: 10px 16px 12px;
-            flex-shrink: 0;
+            padding: 10px 16px;
             border-top: 1px solid #cbd5e1;
+            display: flex;
+            align-items: center;
         }
         .pillars-grid {
+            width: 100%;
             max-width: 1200px;
             margin: 0 auto;
             display: grid;
@@ -342,13 +357,18 @@
             .submenu.active .submenu-content { display: block !important; }
             .submenu.active .fa-chevron-right { transform: rotate(90deg); transition: 0.3s; }
 
-            .top-slogan-bar { padding: 10px 12px 9px; }
-            .hero-badge { font-size: 10px; padding: 3px 10px; }
-            .slogan-title { font-size: 16.5px; }
+            .top-slogan-bar { padding: 10px 10px 9px; }
+            .hero-badge {
+                font-size: 15.5px;
+                padding: 4px 12px;
+                border-radius: 12px;
+            }
+            .slogan-title { font-size: 15.5px; }
             .slogan-desc { font-size: 12.2px; }
 
             .banner-wrap {
-                padding: 16px 10px 18px;
+                flex: 1;
+                padding: 14px 10px 14px;
                 justify-content: center;
             }
             .banner-stage {
@@ -360,7 +380,7 @@
                 height: auto;
                 max-height: 62vh;
             }
-            .slider-bar { margin-top: 14px; }
+            .slider-bar { margin-top: 10px; }
 
             .pillars-section { display: none !important; }
         }
@@ -759,17 +779,46 @@
             };
         }
 
-        // Hỗ trợ vuốt trái / phải chuyển ảnh trên điện thoại
+        // Hỗ trợ giữ chuột kéo chuyển ảnh (PC) và vuốt tay (Mobile)
         const stage = document.getElementById('banner-stage');
         if (stage) {
+            // 1. Kéo bằng chuột trên máy tính
+            let isMouseDragging = false;
+            let mouseStartX = 0;
+
+            stage.addEventListener('mousedown', (e) => {
+                if (e.button !== 0) return; // Chỉ nhận chuột trái
+                isMouseDragging = true;
+                mouseStartX = e.clientX;
+                stage.classList.add('is-dragging');
+                e.preventDefault();
+            });
+
+            window.addEventListener('mouseup', (e) => {
+                if (!isMouseDragging) return;
+                isMouseDragging = false;
+                stage.classList.remove('is-dragging');
+                const diffX = e.clientX - mouseStartX;
+                if (Math.abs(diffX) > 40) {
+                    goToSlide(diffX < 0 ? currentSlide + 1 : currentSlide - 1);
+                    restartSlideTimer();
+                }
+            });
+
+            // 2. Vuốt tay trái / phải trên điện thoại
             let touchStartX = 0;
+            let touchStartY = 0;
+
             stage.addEventListener('touchstart', (e) => {
                 touchStartX = e.changedTouches[0].screenX;
+                touchStartY = e.changedTouches[0].screenY;
             }, { passive: true });
+
             stage.addEventListener('touchend', (e) => {
-                const diff = e.changedTouches[0].screenX - touchStartX;
-                if (Math.abs(diff) > 40) {
-                    goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+                const diffX = e.changedTouches[0].screenX - touchStartX;
+                const diffY = e.changedTouches[0].screenY - touchStartY;
+                if (Math.abs(diffX) > 40 && Math.abs(diffX) > Math.abs(diffY)) {
+                    goToSlide(diffX < 0 ? currentSlide + 1 : currentSlide - 1);
                     restartSlideTimer();
                 }
             }, { passive: true });
