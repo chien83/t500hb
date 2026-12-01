@@ -12,8 +12,11 @@
         body, html {
             margin: 0; padding: 0; width: 100%;
             min-height: 100vh; min-height: 100dvh;
-            background-color: #f1f5f9; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow-x: hidden; display: flex; flex-direction: column;
+            background-color: #f1f5f9;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
             -webkit-tap-highlight-color: transparent;
             color: #0f172a;
         }
@@ -70,286 +73,237 @@
             color: #333 !important; text-transform: none; font-weight: 500; padding: 10px 15px;
         }
 
-        /* 4. NỘI DUNG TRANG CHỦ MỚI (BANNER + SLOGAN + LỐI TẮT) */
+        /* 4. NỘI DUNG TRANG CHỦ MỚI */
         .home-main {
             flex: 1;
             width: 100%;
             display: flex;
             flex-direction: column;
+            background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
         }
 
-        /* Khối Hero Banner & Slider Slogan */
-        .hero-section {
-          position: relative;
-          width: 100%;
-          flex: 1;
-          min-height: 410px;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          overflow: hidden;
-          background: linear-gradient(135deg, #0b2250 0%, #1a4694 52%, #0e3a78 100%);
-          color: #ffffff;
-          padding: 36px 20px 64px;
-        }
-
-        /* Lưới kỹ thuật mờ phía sau (hiện đẹp ngay cả khi chưa gắn ảnh thật) */
-        .hero-section::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background-image:
-                radial-gradient(rgba(56, 189, 248, 0.16) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px),
-                linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px);
-            background-size: 28px 28px, 60px 60px, 60px 60px;
-            z-index: 1;
-            pointer-events: none;
-        }
-
-        .hero-slides {
-            position: absolute;
-            inset: 0;
-            z-index: 0;
-        }
-        .hero-slide-bg {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            transition: opacity 0.9s ease-in-out;
-        }
-        .hero-slide-bg.active { opacity: 1; }
-        .hero-slide-bg img {
+        /* 4A. DẢI TIÊU ĐỀ & SLOGAN SÁT MÉP TRÊN ẢNH (KHÔNG ĐÈ LÊN ẢNH) */
+        .top-slogan-bar {
             width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            filter: brightness(0.42) contrast(1.06);
-        }
-        .hero-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, rgba(11, 34, 80, 0.58) 0%, rgba(15, 23, 42, 0.72) 100%);
-            z-index: 1;
-        }
-
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 1040px;
-            width: 100%;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 10px 16px 8px;
             text-align: center;
+            flex-shrink: 0;
+        }
+        .top-slogan-inner {
+            max-width: 1200px;
+            margin: 0 auto;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 14px;
+            gap: 4px;
         }
-
         .hero-badge {
             display: inline-flex;
             align-items: center;
-            gap: 8px;
-            background: rgba(250, 204, 21, 0.16);
-            border: 1px solid rgba(250, 204, 21, 0.6);
-            color: #fde047;
-            padding: 6px 16px;
+            gap: 6px;
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            color: #1a4694;
+            padding: 3px 12px;
             border-radius: 999px;
-            font-size: 12.5px;
+            font-size: 11.5px;
             font-weight: 800;
-            letter-spacing: 0.7px;
+            letter-spacing: 0.5px;
             text-transform: uppercase;
         }
+        .hero-badge i { color: #f59e0b; }
 
         .slogan-box {
-            min-height: 125px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            transition: opacity 0.35s ease;
+            transition: opacity 0.3s ease;
         }
         .slogan-title {
-            margin: 0;
-            font-size: clamp(22px, 3.4vw, 38px);
+            margin: 2px 0 0;
+            font-size: clamp(16px, 2vw, 22px);
             font-weight: 900;
-            line-height: 1.28;
+            line-height: 1.25;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            text-shadow: 0 3px 14px rgba(0,0,0,0.45);
+            color: #0f2c67;
+            letter-spacing: 0.3px;
         }
-        .slogan-title span { color: #fde047; }
+        .slogan-title span { color: #d97706; }
         .slogan-desc {
-            margin: 10px auto 0;
-            max-width: 760px;
-            font-size: clamp(14px, 1.5vw, 17px);
-            color: #e2e8f0;
-            line-height: 1.55;
+            margin: 2px auto 0;
+            max-width: 860px;
+            font-size: clamp(12.5px, 1.15vw, 14px);
+            color: #475569;
+            line-height: 1.4;
             font-weight: 500;
         }
 
-        .hero-actions {
+        /* 4B. KHUNG BANNER HIỂN THỊ TRỌN VẸN 100% ẢNH (SÁNG RÕ, KHÔNG CẮT XÉN) */
+        .banner-wrap {
+            flex: 1;
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 12px 16px 6px;
             display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-            margin-top: 6px;
-        }
-        .btn-hero {
-            display: inline-flex;
+            flex-direction: column;
             align-items: center;
-            gap: 9px;
-            padding: 12px 22px;
-            border-radius: 8px;
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 14.5px;
-            letter-spacing: 0.3px;
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            justify-content: center;
         }
-        .btn-hero:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(0,0,0,0.3);
+
+        .banner-stage {
+            position: relative;
+            display: grid;
+            place-items: center;
+            width: fit-content;
+            max-width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #0b2250;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+            border: 1px solid #cbd5e1;
         }
-        .btn-hero-primary {
-            background: linear-gradient(135deg, #facc15 0%, #f59e0b 100%);
-            color: #0f172a;
+
+        .banner-slide {
+            grid-area: 1 / 1;
+            opacity: 0;
+            transition: opacity 0.65s ease-in-out;
+            pointer-events: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
-        .btn-hero-secondary {
-            background: rgba(255, 255, 255, 0.14);
+        .banner-slide.active {
+            opacity: 1;
+            pointer-events: auto;
+            z-index: 1;
+        }
+        .banner-slide img {
+            display: block;
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            /* Tự co gọn để thấy trọn ảnh + tiêu đề + 3 ô dưới trên 1 màn hình máy tính */
+            max-height: calc(100vh - 305px);
+            object-fit: contain;
+        }
+
+        /* Fallback đẹp nếu chưa có ảnh nào trong thư mục image/ */
+        .banner-fallback {
+            display: none;
+            width: min(1160px, 92vw);
+            min-height: 320px;
+            background: linear-gradient(135deg, #0b2250 0%, #1a4694 55%, #0e3a78 100%);
             color: #ffffff;
-            border: 1.5px solid rgba(255, 255, 255, 0.55);
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 36px 24px;
+            gap: 10px;
+        }
+        .banner-fallback i { font-size: 46px; color: #fde047; }
+        .banner-fallback h2 { margin: 0; font-size: 22px; text-transform: uppercase; }
+        .banner-fallback p { margin: 0; font-size: 14px; color: #cbd5e1; }
+
+        /* Nút mũi tên chuyển ảnh 2 bên */
+        .banner-nav-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 5;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255,255,255,0.35);
+            background: rgba(15, 23, 42, 0.45);
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.2s, transform 0.2s;
             backdrop-filter: blur(4px);
         }
-        .btn-hero-secondary:hover { background: rgba(255, 255, 255, 0.24); }
+        .banner-nav-btn:hover {
+            background: rgba(26, 70, 148, 0.88);
+            transform: translateY(-50%) scale(1.06);
+        }
+        .banner-nav-btn.prev { left: 12px; }
+        .banner-nav-btn.next { right: 12px; }
 
+        /* Chấm chuyển slide nằm gọn DƯỚI ảnh */
         .slider-controls {
             display: flex;
             align-items: center;
-            gap: 10px;
-            margin-top: 12px;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
         }
         .slider-dot {
-            width: 11px;
-            height: 11px;
+            width: 10px;
+            height: 10px;
             border-radius: 99px;
             border: none;
-            background: rgba(255,255,255,0.38);
+            background: #cbd5e1;
             cursor: pointer;
             padding: 0;
             transition: width 0.25s, background-color 0.25s;
         }
         .slider-dot.active {
             width: 28px;
-            background: #fde047;
+            background: #1a4694;
         }
 
-        /* Khối Lối tắt & Khẩu hiệu cam kết */
-        .portal-container {
-            max-width: 1200px;
+        /* 4C. KHỐI 3 Ô CAM KẾT NẰM TRỌN TRONG VÙNG NỀN SÁNG PHÍA DƯỚI */
+        .pillars-section {
             width: 100%;
-            margin: -26px auto 26px;
-            padding: 0 16px;
-            position: relative;
-            z-index: 5;
-        }
-
-        .quick-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 14px;
-        }
-
-        .quick-card {
-            background: #ffffff;
-            border-radius: 12px;
-            padding: 18px 16px;
-            text-decoration: none;
-            color: #0f172a;
-            box-shadow: 0 6px 20px rgba(15, 23, 42, 0.08);
-            border: 1px solid #e2e8f0;
-            border-top: 4px solid #1a4694;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            cursor: pointer;
-        }
-        .quick-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 26px rgba(26, 70, 148, 0.16);
-        }
-        .quick-card.accent-gold { border-top-color: #f59e0b; }
-        .quick-card.accent-teal { border-top-color: #0d9488; }
-        .quick-card.accent-red  { border-top-color: #dc2626; }
-
-        .qc-head {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-        .qc-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 18px;
+            background: #f1f5f9;
+            padding: 8px 16px 14px;
             flex-shrink: 0;
         }
-        .qc-title {
-            font-size: 15px;
-            font-weight: 800;
-            color: #1e293b;
-        }
-        .qc-desc {
-            font-size: 13px;
-            color: #475569;
-            line-height: 1.48;
-            margin: 0;
-        }
-
-        /* Thanh 3 khẩu hiệu cam kết vận hành */
         .pillars-grid {
-            margin-top: 0;
+            max-width: 1200px;
+            margin: 0 auto;
             display: grid;
             grid-template-columns: repeat(3, 1fr);
             gap: 14px;
         }
         .pillar-box {
             background: #ffffff;
-            border: 1px solid #cbd5e1;
+            border: 1px solid #e2e8f0;
             border-left: 5px solid #1a4694;
             border-radius: 10px;
-            padding: 14px 16px;
+            padding: 12px 15px;
             display: flex;
             align-items: flex-start;
             gap: 12px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
         }
         .pillar-box i {
-            font-size: 22px;
+            font-size: 20px;
             color: #1a4694;
             margin-top: 2px;
+            flex-shrink: 0;
         }
         .pillar-box h3 {
-            margin: 0 0 4px;
-            font-size: 14px;
+            margin: 0 0 3px;
+            font-size: 13.5px;
             color: #1a4694;
             text-transform: uppercase;
         }
         .pillar-box p {
             margin: 0;
-            font-size: 12.8px;
+            font-size: 12.5px;
             color: #475569;
-            line-height: 1.45;
+            line-height: 1.42;
         }
 
-        /* TỐI ƯU MOBILE */
+        /* 5. TỐI ƯU TABLET & MOBILE */
         @media (max-width: 960px) {
             .navbar { padding: 0 4%; }
-            .quick-grid { grid-template-columns: repeat(2, 1fr); }
-            .pillars-grid { grid-template-columns: 1fr; }
         }
+
         @media (max-width: 768px) {
             .navbar { flex-direction: column; height: auto; padding: 6px; gap: 5px; }
             .nav-logo-box img { height: 32px; }
@@ -365,13 +319,50 @@
             .submenu.active .submenu-content { display: block !important; }
             .submenu.active .fa-chevron-right { transform: rotate(90deg); transition: 0.3s; }
 
-            .hero-section { min-height: 330px; padding: 26px 14px 44px; }
-            .slogan-box { min-height: 115px; }
-            .btn-hero { width: 100%; justify-content: center; font-size: 13.5px; padding: 11px 16px; }
-            .quick-grid { grid-template-columns: 1fr; }
+            /* Mobile: Dải tiêu đề gọn sát mép trên ảnh */
+            .top-slogan-bar {
+                padding: 12px 12px 10px;
+            }
+            .hero-badge {
+                font-size: 10.5px;
+                padding: 3px 10px;
+            }
+            .slogan-title {
+                font-size: 17px;
+            }
+            .slogan-desc {
+                font-size: 12.5px;
+            }
+
+            /* Mobile: Ảnh banner chiếm 100% chiều ngang, hiển thị trọn vẹn không cắt chữ */
+            .banner-wrap {
+                padding: 14px 10px 18px;
+                justify-content: center;
+            }
+            .banner-stage {
+                width: 100%;
+                border-radius: 10px;
+            }
+            .banner-slide img {
+                width: 100%;
+                height: auto;
+                max-height: 60vh;
+            }
+            .banner-nav-btn {
+                width: 30px;
+                height: 30px;
+                font-size: 13px;
+            }
+            .banner-nav-btn.prev { left: 6px; }
+            .banner-nav-btn.next { right: 6px; }
+
+            /* Mobile: Ẩn hoàn toàn 3 ô nội dung phía dưới theo yêu cầu */
+            .pillars-section {
+                display: none !important;
+            }
         }
 
-        /* 5. FOOTER & MODALS (Giữ nguyên) */
+        /* 6. FOOTER & MODALS (Giữ nguyên) */
         .footer-bar {
             width: 100%;
             background-color: #1a4694;
@@ -502,31 +493,13 @@
 </nav>
 
 <main class="home-main">
-    <!-- KHỐI BANNER HÌNH ẢNH & SLOGAN NGÀNH ĐIỆN -->
-    <section class="hero-section">
-        <!-- Ảnh nền thực tế: chép banner1.png, banner2.png, banner3.png vào thư mục image/ -->
-        <div class="hero-slides" id="hero-slides">
-            <div class="hero-slide-bg active">
-                <img src="image/banner1.png" alt="Truyền tải điện an toàn" onerror="this.style.display='none'">
-            </div>
-            <div class="hero-slide-bg">
-                <img src="image/banner2.png" alt="Vận hành trạm biến áp" onerror="this.style.display='none'">
-            </div>
-            <div class="hero-slide-bg">
-                <img src="image/banner3.png" alt="Lưới điện truyền tải quốc gia" onerror="this.style.display='none'">
-            </div>
-            <div class="hero-slide-bg">
-                <img src="image/banner4.png" alt="Chuyển đổi số vận hành" onerror="this.style.display='none'">
-            </div>
-        </div>
-        <div class="hero-overlay"></div>
-
-        <div class="hero-content">
+    <!-- 1. DẢI TIÊU ĐỀ & SLOGAN NẰM SÁT MÉP TRÊN ẢNH (KHÔNG ĐÈ LÊN ẢNH) -->
+    <section class="top-slogan-bar">
+        <div class="top-slogan-inner">
             <div class="hero-badge">
                 <i class="fa-solid fa-bolt"></i>
                 HỆ THỐNG ĐÀO TẠO &amp; HỖ TRỢ VẬN HÀNH TRẠM BIẾN ÁP
             </div>
-
             <div class="slogan-box" id="slogan-box">
                 <h1 class="slogan-title" id="slogan-title">
                     VẬN HÀNH <span>AN TOÀN – ỔN ĐỊNH – LIÊN TỤC</span>
@@ -535,15 +508,44 @@
                     Bảo đảm lưới điện truyền tải quốc gia vận hành tin cậy 24/7, góp phần giữ vững an ninh năng lượng đất nước.
                 </p>
             </div>
-
-
-            <div class="slider-controls" id="slider-dots"></div>
         </div>
     </section>
 
-    <!-- LỐI TẮT TRUY CẬP NHANH & 3 KIM CHỈ NAM CA TRỰC -->
-    <div class="portal-container">
-        
+    <!-- 2. KHUNG TRÌNH CHIẾU ẢNH BANNER SÁNG RÕ, HIỂN THỊ TRỌN VẸN 100% NỘI DUNG -->
+    <section class="banner-wrap">
+        <div class="banner-stage" id="banner-stage">
+            <div class="banner-slide active" data-slide-idx="0">
+                <img src="image/banner1.jpg" alt="Truyền tải điện an toàn">
+            </div>
+            <div class="banner-slide" data-slide-idx="1">
+                <img src="image/banner2.jpg" alt="Vận hành trạm biến áp">
+            </div>
+            <div class="banner-slide" data-slide-idx="2">
+                <img src="image/banner3.jpg" alt="Lưới điện truyền tải quốc gia">
+            </div>
+            <div class="banner-slide" data-slide-idx="3">
+                <img src="image/banner4.jpg" alt="Chuyển đổi số vận hành">
+            </div>
+
+            <div class="banner-fallback" id="banner-fallback">
+                <i class="fa-solid fa-tower-broadcast"></i>
+                <h2>CÔNG TY TRUYỀN TẢI ĐIỆN 1 – EVNNPT</h2>
+                <p>Chép ảnh banner1.jpg ... banner4.jpg vào thư mục image/ để hiển thị tại đây.</p>
+            </div>
+
+            <button type="button" class="banner-nav-btn prev" id="btn-prev" aria-label="Ảnh trước">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button type="button" class="banner-nav-btn next" id="btn-next" aria-label="Ảnh sau">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="slider-controls" id="slider-dots"></div>
+    </section>
+
+    <!-- 3. 3 Ô CAM KẾT VẬN HÀNH (NẰM TRỌN TRONG VÙNG NỀN SÁNG - TỰ ẨN TRÊN MOBILE) -->
+    <section class="pillars-section">
         <div class="pillars-grid">
             <div class="pillar-box">
                 <i class="fa-solid fa-user-shield"></i>
@@ -567,7 +569,7 @@
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 </main>
 
 <footer class="footer-bar">
@@ -629,7 +631,7 @@
 </div>
 
 <script>
-    // --- 1. TRÌNH CHIẾU HÌNH ẢNH & SLOGAN NGÀNH ĐIỆN (Có thể tùy sửa nội dung tại đây) ---
+    // --- 1. TRÌNH CHIẾU BANNER & SLOGAN NGÀNH ĐIỆN ---
     const heroSlogans = [
         {
             title: 'VẬN HÀNH <span>AN TOÀN – ỔN ĐỊNH – LIÊN TỤC</span>',
@@ -652,32 +654,45 @@
     let currentSlide = 0;
     let slideTimer = null;
 
-    function initHeroSlider() {
-        const dotsWrap = document.getElementById('slider-dots');
-        if (!dotsWrap) return;
-        dotsWrap.innerHTML = '';
-        heroSlogans.forEach((_, idx) => {
-            const btn = document.createElement('button');
-            btn.className = 'slider-dot' + (idx === 0 ? ' active' : '');
-            btn.setAttribute('aria-label', 'Slide ' + (idx + 1));
-            btn.onclick = () => {
-                goToSlide(idx);
-                restartSlideTimer();
-            };
-            dotsWrap.appendChild(btn);
-        });
-        restartSlideTimer();
+    function getValidSlides() {
+        return Array.from(document.querySelectorAll('.banner-slide')).filter(
+            (el) => el.dataset.broken !== 'true'
+        );
+    }
+
+    function updateFallbackState() {
+        const valid = getValidSlides();
+        const fallback = document.getElementById('banner-fallback');
+        const prevBtn = document.getElementById('btn-prev');
+        const nextBtn = document.getElementById('btn-next');
+        if (valid.length === 0) {
+            fallback.style.display = 'flex';
+            prevBtn.style.display = 'none';
+            nextBtn.style.display = 'none';
+        } else {
+            fallback.style.display = 'none';
+            prevBtn.style.display = 'flex';
+            nextBtn.style.display = 'flex';
+        }
     }
 
     function goToSlide(idx) {
-        currentSlide = idx % heroSlogans.length;
-        const bgSlides = document.querySelectorAll('.hero-slide-bg');
+        const total = heroSlogans.length;
+        currentSlide = ((idx % total) + total) % total;
+
+        const allSlides = document.querySelectorAll('.banner-slide');
+        const validSlides = getValidSlides();
         const dots = document.querySelectorAll('.slider-dot');
         const box = document.getElementById('slogan-box');
         const titleEl = document.getElementById('slogan-title');
         const descEl = document.getElementById('slogan-desc');
 
-        bgSlides.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
+        allSlides.forEach((el) => el.classList.remove('active'));
+        if (validSlides.length > 0) {
+            const targetSlide = validSlides[currentSlide % validSlides.length];
+            targetSlide.classList.add('active');
+        }
+
         dots.forEach((el, i) => el.classList.toggle('active', i === currentSlide));
 
         box.style.opacity = '0';
@@ -685,7 +700,7 @@
             titleEl.innerHTML = heroSlogans[currentSlide].title;
             descEl.textContent = heroSlogans[currentSlide].desc;
             box.style.opacity = '1';
-        }, 200);
+        }, 160);
     }
 
     function restartSlideTimer() {
@@ -693,6 +708,74 @@
         slideTimer = setInterval(() => {
             goToSlide(currentSlide + 1);
         }, 5500);
+    }
+
+    function initHeroSlider() {
+        // Tự động loại bỏ slide nếu file ảnh không tồn tại để không hiện khung trống
+        document.querySelectorAll('.banner-slide img').forEach((img) => {
+            img.addEventListener('error', () => {
+                const slide = img.parentElement;
+                slide.dataset.broken = 'true';
+                slide.style.display = 'none';
+                updateFallbackState();
+                goToSlide(currentSlide);
+            });
+            if (img.complete && img.naturalWidth === 0) {
+                const slide = img.parentElement;
+                slide.dataset.broken = 'true';
+                slide.style.display = 'none';
+            }
+        });
+        updateFallbackState();
+
+        const dotsWrap = document.getElementById('slider-dots');
+        if (dotsWrap) {
+            dotsWrap.innerHTML = '';
+            heroSlogans.forEach((_, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'slider-dot' + (idx === 0 ? ' active' : '');
+                btn.setAttribute('aria-label', 'Slide ' + (idx + 1));
+                btn.onclick = () => {
+                    goToSlide(idx);
+                    restartSlideTimer();
+                };
+                dotsWrap.appendChild(btn);
+            });
+        }
+
+        const prevBtn = document.getElementById('btn-prev');
+        const nextBtn = document.getElementById('btn-next');
+        if (prevBtn) {
+            prevBtn.onclick = () => {
+                goToSlide(currentSlide - 1);
+                restartSlideTimer();
+            };
+        }
+        if (nextBtn) {
+            nextBtn.onclick = () => {
+                goToSlide(currentSlide + 1);
+                restartSlideTimer();
+            };
+        }
+
+        // Hỗ trợ vuốt trái / phải chuyển ảnh trên điện thoại
+        const stage = document.getElementById('banner-stage');
+        if (stage) {
+            let touchStartX = 0;
+            stage.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            stage.addEventListener('touchend', (e) => {
+                const diff = e.changedTouches[0].screenX - touchStartX;
+                if (Math.abs(diff) > 40) {
+                    goToSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+                    restartSlideTimer();
+                }
+            }, { passive: true });
+        }
+
+        goToSlide(0);
+        restartSlideTimer();
     }
 
     // --- 2. DỮ LIỆU THIẾT BỊ (Giữ nguyên cho Menu -> Kiến thức) ---
